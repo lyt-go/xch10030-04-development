@@ -20,6 +20,14 @@ from app.services.research_pub import ResearchPubService
 from app.services.annual_report import AnnualReportService
 from app.services.equipment_calib import EquipmentCalibService
 from app.services.standard_reg import StandardRegService
+from app.services.part_evidence import PartEvidenceService
+from app.services.part_review import PartReviewService
+from app.services.material_approval import MaterialApprovalService
+from app.services.material_batch import MaterialBatchService
+from app.services.material_txn import MaterialTxnService
+from app.services.surplus_return import SurplusReturnService
+from app.services.material_request import MaterialRequestService
+from app.services.material_receipt import MaterialReceiptService
 
 SERVICES: dict[str, BaseModuleService] = {
     "artifact_register": ArtifactRegisterService(),
@@ -40,6 +48,15 @@ SERVICES: dict[str, BaseModuleService] = {
     "annual_report": AnnualReportService(),
     "equipment_calib": EquipmentCalibService(),
     "standard_reg": StandardRegService(),
+    # ── 新增：按部位签出的用料核准链路 ──
+    "part_evidence": PartEvidenceService(),
+    "part_review": PartReviewService(),
+    "material_approval": MaterialApprovalService(),
+    "material_batch": MaterialBatchService(),
+    "material_txn": MaterialTxnService(),
+    "surplus_return": SurplusReturnService(),
+    "material_request": MaterialRequestService(),
+    "material_receipt": MaterialReceiptService(),
 }
 
 

@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
 from app.routers import ROUTERS
 from app.routers.resource import cross_router
+from app.routers.material_flow import router as material_flow_router
 from app.store import store
 
 app = FastAPI(title="文物修复保护档案系统", version="1.0.0")
@@ -37,6 +38,9 @@ def overview() -> dict[str, object]:
 
 # 跨模块查询路由，prefix由main.py指定，放在 /api/{module} 之前注册
 app.include_router(cross_router, prefix="/api/cross")
+
+# 用料核准链路查询（/api/material-flow/...）同样必须在动态 /api/{module} 之前注册
+app.include_router(material_flow_router)
 
 # 资源路由含 /api/{module}，必须放在 health / overview / cross 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
